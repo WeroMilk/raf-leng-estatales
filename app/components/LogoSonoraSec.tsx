@@ -35,7 +35,7 @@ function LogoTextFallback() {
 export default function LogoSonoraSec({
   className = "",
   maxWidth = 200,
-  priority = false,
+  priority = true,
   variant = "default",
 }: {
   className?: string;

@@ -100,6 +100,8 @@ export default function TablaAlumnosNivel({
       <div className="mb-1 shrink-0">
         <input
           type="search"
+          id="buscar-alumno"
+          name="buscar"
           placeholder="Buscar..."
           value={filtro}
           onChange={(e) => setFiltro(e.target.value)}

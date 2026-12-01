@@ -131,7 +131,7 @@ export default async function HomePage({
                 basePorNivel={basePorNivel}
               />
               <p className="home-page__updated">
-                Última actualización: {formatUltimaActualizacion(generado)}
+                Última actualización: <span suppressHydrationWarning>{formatUltimaActualizacion(generado)}</span>
               </p>
             </div>
           )
@@ -191,7 +191,7 @@ export default async function HomePage({
             </section>
 
             <p className="home-page__updated">
-              Última actualización: {formatUltimaActualizacion(generado)}
+              Última actualización: <span suppressHydrationWarning>{formatUltimaActualizacion(generado)}</span>
             </p>
           </div>
         )}
