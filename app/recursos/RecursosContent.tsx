@@ -5,7 +5,6 @@ import Link from "next/link";
 import type { NivelLenguaje } from "@/types/raf";
 import { NIVEL_COLOR } from "@/types/raf";
 import {
-  TABLA_CORTES,
   PERFILES_NIVEL,
   GUIA_PADRES_RAF,
   type PerfilNivel,
@@ -44,45 +43,6 @@ export default function RecursosContent() {
 
       <ScrollOnlyWhenNeeded className="min-h-0 flex-1 pb-6">
         <div className="space-y-8">
-          {/* Tabla de clasificación - Cards modernas */}
-          <section id="clasificacion" className="shrink-0 scroll-mt-4">
-            <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground lg:text-base">
-              <span className="text-lg">📊</span>
-              Clasificación por nivel
-            </h2>
-            <p className="mb-3 text-xs text-foreground/70 lg:text-sm">
-              Clasificación por nivel de lectura
-            </p>
-            <div className="card-grid-scroll-safe grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {TABLA_CORTES.map((c) => (
-                <div
-                  key={c.nivel}
-                  className="card-ios card-with-accent flex overflow-hidden rounded-2xl border border-border bg-card transition-shadow"
-                >
-                  <div
-                    className="card-with-accent__bar shrink-0"
-                    style={{ backgroundColor: NIVEL_COLOR[c.nivel] }}
-                    aria-hidden
-                  />
-                  <div className="min-w-0 flex-1 p-4">
-                  <div className="mb-2">
-                    <span
-                      className="inline-block rounded-lg px-2.5 py-1 text-xs font-bold text-foreground"
-                      style={{ backgroundColor: NIVEL_COLOR[c.nivel] }}
-                    >
-                      Nivel {c.nivel}
-                    </span>
-                  </div>
-                  <div className="text-[10px] font-medium uppercase tracking-wider text-foreground/60">
-                    Escalera cognitiva completa
-                  </div>
-                  <p className="text-xs leading-relaxed text-foreground/90">{c.caracterizacion}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
           {/* Perfiles lectores */}
           <section id="perfiles" className="shrink-0 scroll-mt-4">
             <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground lg:text-base">

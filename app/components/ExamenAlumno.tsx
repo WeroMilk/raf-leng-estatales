@@ -13,8 +13,20 @@ interface Props {
   evalLabel?: string;
 }
 
+function esMarcaDeAcierto(respuestas: string[]): boolean {
+  return respuestas.every((r) => {
+    const u = (r ?? "").trim().toUpperCase();
+    return u === "" || u === "C" || u === "X" || u === "-";
+  });
+}
+
 function letraMarcada(alumno: AlumnoRAF, index: number): string | null {
   const sel = (alumno.seleccion?.[index] ?? "").trim().toUpperCase();
+  if (esMarcaDeAcierto(alumno.respuestas)) {
+    const marca = (alumno.respuestas[index] ?? "").trim().toUpperCase();
+    if (marca === "C") return getReactivoLenguaje(index + 1)?.respuestaCorrecta ?? null;
+    return /^[A-D]$/.test(sel) ? sel : null;
+  }
   if (/^[A-D]$/.test(sel)) return sel;
   const resp = (alumno.respuestas[index] ?? "").trim().toUpperCase();
   if (/^[A-D]$/.test(resp)) return resp;
