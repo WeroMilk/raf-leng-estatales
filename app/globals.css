@@ -3080,7 +3080,14 @@ a,
   }
 }
 
-/* Login: sin barra inferior y con el campo libre para el teclado del iPhone. */
+/* El iPhone no abre el teclado si html/body tienen overflow:hidden. */
+html:has(.login-page),
+body:has(.login-page) {
+  overflow: auto !important;
+  height: auto !important;
+  min-height: 100%;
+  position: static !important;
+}
 body:has(.login-page) .app-nav {
   display: none !important;
 }
@@ -3090,24 +3097,22 @@ body:has(.login-page) .app-main,
 body:has(.login-page) .login-shell,
 body:has(.login-page) .login-page,
 body:has(.login-page) .login-transition {
+  overflow: visible !important;
+  transform: none !important;
+  animation: none !important;
+  filter: none !important;
   background: #f2f2f7;
 }
 .login-password {
   position: relative;
   z-index: 5;
-  display: block;
   width: 100%;
   min-height: 48px;
   font-size: 16px !important;
   line-height: 1.3;
   touch-action: auto !important;
-  pointer-events: auto;
+  pointer-events: auto !important;
   -webkit-user-select: text !important;
   user-select: text !important;
-  -webkit-text-security: disc;
-  -webkit-touch-callout: default;
-  -webkit-appearance: none;
-  appearance: none;
-  border-radius: 12px;
   background: #fff;
 }

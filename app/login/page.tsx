@@ -56,11 +56,11 @@ export default function LoginPage() {
 
   return (
 
-    <div className="login-page flex min-h-0 w-full flex-1 flex-col overflow-hidden">
+    <div className="login-page flex min-h-0 w-full flex-1 flex-col overflow-visible">
 
       <div
 
-        className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto overflow-x-hidden px-6 py-8"
+        className="flex min-h-0 flex-1 flex-col items-center overflow-visible px-6 py-8"
 
         style={{
 
@@ -188,9 +188,8 @@ export default function LoginPage() {
 
               name="password"
 
-              type="text"
-              inputMode="text"
-              autoComplete="off"
+              type="password"
+              autoComplete="current-password"
 
               placeholder="Contraseña"
 
@@ -203,7 +202,6 @@ export default function LoginPage() {
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              onTouchStart={(e) => e.currentTarget.focus()}
               className="login-password w-full rounded-xl border border-border bg-background px-4 py-3.5 text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-[var(--sonora)] disabled:opacity-60"
 
             />
