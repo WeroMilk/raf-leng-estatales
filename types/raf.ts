@@ -50,6 +50,8 @@ export interface AlumnoRAF {
   /** Dimensión con menor % (prioridad de reforzamiento) */
   nivelReforzarMas?: NivelLenguaje;
   respuestas: string[];
+  /** Letra marcada en cada reactivo (A–D), cuando la fuente la trae. */
+  seleccion?: string[];
 }
 
 export interface GrupoResumen {

@@ -9,7 +9,7 @@ function parseZonasFromSearch(sp: URLSearchParams): number[] {
   return sp
     .getAll("zona")
     .map((z) => parseInt(z, 10))
-    .filter((n) => !isNaN(n) && n > 0)
+    .filter((n) => !isNaN(n) && n >= 0)
     .sort((a, b) => a - b);
 }
 
@@ -129,7 +129,7 @@ export default function FiltroZona() {
                 <span className="filtro-zona__check" aria-hidden>
                   {selected && <CheckIcon />}
                 </span>
-                <span>Zona {zona}</span>
+                <span>{zona === 0 ? "Sin asignar" : `Zona ${zona}`}</span>
               </button>
             </li>
           );
