@@ -54,7 +54,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  touch-action: manipulation;
+  touch-action: auto;
   scroll-behavior: smooth;
   height: 100%;
   min-height: 100vh;
@@ -3078,4 +3078,34 @@ a,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* En el iPhone el teclado no abre si un ancestro recorta o transforma el campo. */
+body:has(.login-page),
+body:has(.login-page) .app-shell,
+body:has(.login-page) .app-main,
+body:has(.login-page) .page-container,
+body:has(.login-page) .login-shell,
+body:has(.login-page) .login-page,
+body:has(.login-page) .login-transition {
+  overflow: visible !important;
+  transform: none !important;
+  animation: none !important;
+  filter: none !important;
+  height: auto;
+  min-height: 100%;
+}
+.login-password {
+  position: relative;
+  z-index: 5;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px !important;
+  line-height: 1.3;
+  touch-action: manipulation;
+  pointer-events: auto;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default;
 }

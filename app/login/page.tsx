@@ -196,9 +196,14 @@ export default function LoginPage() {
 
               required
 
-              readOnly={loading}
+              disabled={loading}
 
-              className="w-full rounded-xl border border-border bg-background px-4 py-3.5 text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-[var(--sonora)] disabled:opacity-60"
+              enterKeyHint="go"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              onPointerUp={(e) => e.currentTarget.focus()}
+              className="login-password w-full rounded-xl border border-border bg-background px-4 py-3.5 text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-[var(--sonora)] disabled:opacity-60"
 
             />
 
