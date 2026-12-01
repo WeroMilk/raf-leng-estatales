@@ -1,30 +1,18 @@
-const TZ_SONORA = "America/Hermosillo";
+/** Sonora no usa horario de verano: UTC−7 todo el año. */
+const SONORA_OFFSET_MS = 7 * 60 * 60 * 1000;
 
-/** Formato: dd/mm/yyyy, hh:mm:ss a.m./p.m. (hora de Sonora) */
+/** Formato: dd/mm/yyyy, hh:mm:ss a.m./p.m. (hora de Sonora). Sin Intl, para que servidor y navegador coincidan. */
 export function formatUltimaActualizacion(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
 
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: TZ_SONORA,
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).formatToParts(d);
-
-  const get = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((p) => p.type === type)?.value ?? "00";
-
-  const day = get("day");
-  const month = get("month");
-  const year = get("year");
-  const hour24 = parseInt(get("hour"), 10);
-  const minute = get("minute");
-  const second = get("second");
+  const sonora = new Date(d.getTime() - SONORA_OFFSET_MS);
+  const day = String(sonora.getUTCDate()).padStart(2, "0");
+  const month = String(sonora.getUTCMonth() + 1).padStart(2, "0");
+  const year = String(sonora.getUTCFullYear());
+  const hour24 = sonora.getUTCHours();
+  const minute = String(sonora.getUTCMinutes()).padStart(2, "0");
+  const second = String(sonora.getUTCSeconds()).padStart(2, "0");
   const hour12 = hour24 % 12 || 12;
   const ampm = hour24 >= 12 ? "p.m." : "a.m.";
 

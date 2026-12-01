@@ -176,6 +176,9 @@ export default function ChartPastelDistribucion({
           </div>
         </div>
       </div>
+      <span className="chart-pastel-donut__pct-mobile tabular-nums" style={{ color }}>
+        {pctNivel}%
+      </span>
       <span
         className="chart-pastel-donut__title truncate font-medium"
         style={{ color }}
