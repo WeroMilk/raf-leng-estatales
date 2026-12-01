@@ -1485,7 +1485,6 @@ body {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -1535,8 +1534,16 @@ body {
 .card-ios:hover {
   box-shadow: var(--card-shadow-hover);
 }
-.card-ios:active {
+.card-ios:active:not(input):not(textarea) {
   transform: scale(0.99);
+}
+
+input,
+textarea {
+  font-size: 16px;
+  touch-action: auto;
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 @media (min-width: 1024px) {
