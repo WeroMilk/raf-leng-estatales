@@ -188,12 +188,13 @@ export default function LoginPage() {
 
               name="password"
 
-              type="password"
+              type="text"
+              inputMode="text"
+              autoComplete="off"
 
               placeholder="Contraseña"
 
-              autoComplete="current-password"
-
+              
               required
 
               disabled={loading}
@@ -202,7 +203,7 @@ export default function LoginPage() {
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              onPointerUp={(e) => e.currentTarget.focus()}
+              onTouchStart={(e) => e.currentTarget.focus()}
               className="login-password w-full rounded-xl border border-border bg-background px-4 py-3.5 text-foreground placeholder:text-foreground/50 focus:outline-none focus:ring-2 focus:ring-[var(--sonora)] disabled:opacity-60"
 
             />

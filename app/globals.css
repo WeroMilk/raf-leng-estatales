@@ -3080,20 +3080,17 @@ a,
   }
 }
 
-/* En el iPhone el teclado no abre si un ancestro recorta o transforma el campo. */
+/* Login: sin barra inferior y con el campo libre para el teclado del iPhone. */
+body:has(.login-page) .app-nav {
+  display: none !important;
+}
 body:has(.login-page),
 body:has(.login-page) .app-shell,
 body:has(.login-page) .app-main,
-body:has(.login-page) .page-container,
 body:has(.login-page) .login-shell,
 body:has(.login-page) .login-page,
 body:has(.login-page) .login-transition {
-  overflow: visible !important;
-  transform: none !important;
-  animation: none !important;
-  filter: none !important;
-  height: auto;
-  min-height: 100%;
+  background: #f2f2f7;
 }
 .login-password {
   position: relative;
@@ -3103,9 +3100,14 @@ body:has(.login-page) .login-transition {
   min-height: 48px;
   font-size: 16px !important;
   line-height: 1.3;
-  touch-action: manipulation;
+  touch-action: auto !important;
   pointer-events: auto;
   -webkit-user-select: text !important;
   user-select: text !important;
+  -webkit-text-security: disc;
   -webkit-touch-callout: default;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 12px;
+  background: #fff;
 }
