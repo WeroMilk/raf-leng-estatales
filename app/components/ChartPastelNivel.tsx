@@ -2,6 +2,7 @@
 
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import type { EscuelaResumen } from "@/types/raf";
+import { roundPercentagesTo100 } from "@/lib/percentages";
 
 interface Props {
   nivel: 1 | 2 | 3 | 4;
@@ -16,7 +17,7 @@ export default function ChartPastelNivel({ nivel, escuelas, color, descriptor }:
   const refuerzanEsteNivel = escuelas.reduce((s, e) => s + ((e[key] as number) ?? 0), 0);
   const otros = totalAlumnos - refuerzanEsteNivel;
 
-  const pctRefuerzan = totalAlumnos ? Math.round((refuerzanEsteNivel / totalAlumnos) * 100) : 0;
+  const [pctRefuerzan, pctOtros] = roundPercentagesTo100([refuerzanEsteNivel, otros]);
 
   const data = [
     { name: "Refuerzo en este nivel", value: refuerzanEsteNivel, fill: color },
@@ -55,7 +56,7 @@ export default function ChartPastelNivel({ nivel, escuelas, color, descriptor }:
               contentStyle={{ fontSize: 10, borderRadius: 6, padding: "4px 8px" }}
               formatter={(value, name) => {
                 const v = Number(value ?? 0);
-                const pct = totalAlumnos ? Math.round((v / totalAlumnos) * 100) : 0;
+                const pct = name === "Refuerzo en este nivel" ? pctRefuerzan : pctOtros;
                 return [`${v} (${pct}%)`, name];
               }}
             />

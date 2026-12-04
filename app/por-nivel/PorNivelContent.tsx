@@ -12,6 +12,7 @@ import { getNombreEscuela } from "@/lib/nombres-escuelas";
 import { isComparativa } from "@/lib/eval-query";
 import { emparejarAlumnosPorNivel } from "@/lib/comparativa";
 import type { RowNivel } from "@/lib/data-server";
+import { roundPercentagesTo100 } from "@/lib/percentages";
 
 type ViewMode = "todos" | "escuela" | "grupo";
 type SortOrder = "asc" | "desc";
@@ -50,10 +51,6 @@ function totalAlumnosEvaluados(
     return escuelas.find((e) => e.cct === selectedCct)?.totalEstudiantes ?? 0;
   }
   return escuelas.reduce((s, e) => s + e.totalEstudiantes, 0);
-}
-
-function pctDelCohorte(count: number, total: number): number {
-  return total > 0 ? Math.round((count / total) * 100) : 0;
 }
 
 interface Props {
@@ -221,6 +218,18 @@ export default function PorNivelContent({
     return out;
   }, [esComparativa, alumnosPorNivel2026, viewMode, selectedCct, selectedGrupo, sortOrder, nivelFiltro]);
 
+  const porcentajesPorNivel = useMemo(
+    () => roundPercentagesTo100(NIVELES_LENGUAJE.map((nivel) => dataPorNivel[nivel].length)),
+    [dataPorNivel]
+  );
+  const porcentajesPorNivel2026 = useMemo(
+    () =>
+      roundPercentagesTo100(
+        NIVELES_LENGUAJE.map((nivel) => dataPorNivel2026?.[nivel].length ?? 0)
+      ),
+    [dataPorNivel2026]
+  );
+
   const todosRows2025 = useMemo(
     () => NIVELES_LENGUAJE.flatMap((n) => dataPorNivel[n]),
     [dataPorNivel]
@@ -375,9 +384,9 @@ export default function PorNivelContent({
           const color = NIVEL_COLOR[nivel];
           const label = tituloNivel(nivel);
           const isExpanded = expandedNivel === nivel;
-          const pctCohorte = pctDelCohorte(alumnos.length, totalEvaluados);
+          const pctCohorte = porcentajesPorNivel[nivel - 1] ?? 0;
           const alumnos2026 = dataPorNivel2026?.[nivel].length ?? 0;
-          const pctCohorte2026 = pctDelCohorte(alumnos2026, totalEvaluados2026);
+          const pctCohorte2026 = porcentajesPorNivel2026[nivel - 1] ?? 0;
 
           if (expandedNivel && !isExpanded) {
             return null;
