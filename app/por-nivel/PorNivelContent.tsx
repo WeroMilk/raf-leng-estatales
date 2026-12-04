@@ -219,15 +219,26 @@ export default function PorNivelContent({
   }, [esComparativa, alumnosPorNivel2026, viewMode, selectedCct, selectedGrupo, sortOrder, nivelFiltro]);
 
   const porcentajesPorNivel = useMemo(
-    () => roundPercentagesTo100(NIVELES_LENGUAJE.map((nivel) => dataPorNivel[nivel].length)),
-    [dataPorNivel]
+    () => {
+      const counts = NIVELES_LENGUAJE.map((nivel) => dataPorNivel[nivel].length);
+      return vistaColocacion
+        ? roundPercentagesTo100(counts)
+        : counts.map((count) => (totalEvaluados > 0 ? Math.round((count / totalEvaluados) * 100) : 0));
+    },
+    [dataPorNivel, totalEvaluados, vistaColocacion]
   );
   const porcentajesPorNivel2026 = useMemo(
-    () =>
-      roundPercentagesTo100(
-        NIVELES_LENGUAJE.map((nivel) => dataPorNivel2026?.[nivel].length ?? 0)
-      ),
-    [dataPorNivel2026]
+    () => {
+      const counts = NIVELES_LENGUAJE.map(
+        (nivel) => dataPorNivel2026?.[nivel].length ?? 0
+      );
+      return vistaColocacion
+        ? roundPercentagesTo100(counts)
+        : counts.map((count) =>
+            totalEvaluados2026 > 0 ? Math.round((count / totalEvaluados2026) * 100) : 0
+          );
+    },
+    [dataPorNivel2026, totalEvaluados2026, vistaColocacion]
   );
 
   const todosRows2025 = useMemo(
