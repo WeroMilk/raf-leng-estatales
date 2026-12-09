@@ -163,7 +163,7 @@ export default async function HomePage({
 
             <section className="home-page__summary card-ios shrink-0 rounded-xl border border-border bg-card p-2 lg:rounded-2xl lg:p-4">
               <p className="text-xs font-semibold lg:text-base">
-                {totalAlumnos} Alumnos Evaluados · {escuelasActivas.length} Escuelas · Primer Grado
+                {totalAlumnos.toLocaleString("es-MX")} Alumnos Evaluados · {escuelasActivas.length} Escuelas · Primer Grado
               </p>
               <p className="text-xs text-foreground/70">{evaluacion?.nombre}</p>
             </section>
